@@ -8,6 +8,7 @@
     :root {
       --primary: #0f766e;
       --primary-dark: #115e59;
+      --whatsapp: #16a34a;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
@@ -18,21 +19,53 @@
       --adult-text: #065f46;
       --kid-bg: #fff7ed;
       --kid-text: #9a3412;
+      --en-bg: #f8fafc;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 85px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 90px; }
     header {
       background: var(--primary);
       color: #fff;
-      padding: 16px;
+      padding: 14px 16px;
       position: sticky;
       top: 0;
       z-index: 20;
       box-shadow: 0 2px 10px rgba(0,0,0,0.12);
     }
-    header h1 { margin: 0; font-size: 20px; }
-    header p { margin: 4px 0 0; font-size: 13px; opacity: 0.9; }
+    header h1 { margin: 0; font-size: 19px; }
+    header p { margin: 3px 0 0; font-size: 12px; opacity: 0.9; }
     .container { max-width: 720px; margin: 0 auto; padding: 14px; }
+
+    .worker-bar {
+      background: #fff;
+      border: 1px solid #bbf7d0;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 5px rgba(15,23,42,0.04);
+    }
+    .worker-bar label { display: block; font-size: 13px; font-weight: 700; color: #166534; margin-bottom: 6px; }
+    .worker-row { display: flex; gap: 8px; }
+    .worker-row input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      direction: ltr;
+      text-align: left;
+    }
+    .btn-save-num {
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .search-box {
       width: 100%;
       padding: 12px 14px;
@@ -77,13 +110,72 @@
       white-space: nowrap;
       font-weight: 600;
     }
-    .desc { margin: 8px 0 12px; font-size: 14px; line-height: 1.6; color: #334155; }
+    .desc { margin: 8px 0; font-size: 14px; line-height: 1.6; color: #334155; }
+    .en-box {
+      background: var(--en-bg);
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px;
+      margin: 10px 0 12px;
+      direction: ltr;
+      text-align: left;
+      font-size: 13px;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+    .en-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+    }
+    .btn-copy {
+      background: #e2e8f0;
+      border: none;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #0f172a;
+    }
     .doses { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .dose-box { padding: 10px; border-radius: 10px; font-size: 13px; }
     .dose-adult { background: var(--adult-bg); color: var(--adult-text); border: 1px solid #a7f3d0; }
     .dose-kid { background: var(--kid-bg); color: var(--kid-text); border: 1px solid #fed7aa; }
     .dose-label { font-weight: 700; display: block; margin-bottom: 3px; font-size: 12px; }
-    .card-actions { display: flex; gap: 8px; margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
+
+    .send-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .btn-wa {
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-share {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .card-actions { display: flex; gap: 8px; margin-top: 10px; border-top: 1px solid var(--border); padding-top: 10px; }
     .btn {
       border: none;
       border-radius: 10px;
@@ -136,7 +228,7 @@
     .modal h2 { margin: 0 0 12px; font-size: 18px; color: var(--primary-dark); }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
-    .field input, .field textarea, .field select {
+    .field input, .field textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid #cbd5e1;
@@ -180,10 +272,18 @@
 
 <header>
   <h1>مكتبة علاجات الحلال - أبو عمر</h1>
-  <p>بطاقات العلاجات، الشرح المبسط، وجرعات الكبيرة والصغيرة</p>
+  <p>بطاقات العلاجات، ترجمة إنجليزية، وإرسال مباشر لواتساب العامل</p>
 </header>
 
 <div class="container">
+  <div class="worker-bar">
+    <label>📱 رقم واتساب المستلم / العامل (مع رمز الدولة، مثال: 966501234567)</label>
+    <div class="worker-row">
+      <input id="workerPhone" type="tel" placeholder="9665XXXXXXXX" />
+      <button class="btn-save-num" onclick="saveWorkerPhone()">حفظ الرقم</button>
+    </div>
+  </div>
+
   <input id="searchInput" class="search-box" type="text" placeholder="ابحث باسم العلاج أو الاستخدام..." oninput="renderCards()" />
   <div id="cardsList" class="grid"></div>
 </div>
@@ -221,8 +321,13 @@
     </div>
 
     <div class="field">
-      <label>شرح مبسط (متى يُستخدم وكيف يُعطى)</label>
+      <label>طريقة الاستخدام بالعربي</label>
       <textarea id="medDesc" rows="3" placeholder="مثال: يُعطى للالتهابات وارتفاع الحرارة، تحت الجلد أو بالعضل لمدة 3 أيام"></textarea>
+    </div>
+
+    <div class="field">
+      <label>English Instructions (الترجمة الإنجليزية للعامل)</label>
+      <textarea id="medDescEn" rows="3" dir="ltr" placeholder="Example: For fever and infection. Inject 4ml for adult, 1.5ml for small. Once daily for 3 days."></textarea>
     </div>
 
     <div class="row2">
@@ -249,22 +354,94 @@
 
 <script>
   const STORAGE_KEY = 'abu_omar_elajat_library_v1';
+  const PHONE_KEY = 'abu_omar_worker_phone';
   let currentImage = '';
 
-  function loadMeds() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-    } catch (e) {
-      return [];
+  function initPhone() {
+    const saved = localStorage.getItem(PHONE_KEY) || '';
+    document.getElementById('workerPhone').value = saved;
+  }
+
+  function saveWorkerPhone() {
+    let phone = (document.getElementById('workerPhone').value || '').replace(/\D/g, '');
+    if (phone.startsWith('05') && phone.length === 10) {
+      phone = '966' + phone.substring(1);
     }
+    localStorage.setItem(PHONE_KEY, phone);
+    document.getElementById('workerPhone').value = phone;
+    alert('تم حفظ الرقم بنجاح: ' + (phone || 'فارغ'));
+  }
+
+  function loadMeds() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+    catch (e) { return []; }
   }
 
   function saveMeds(list) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    } catch (e) {
-      alert('الذاكرة ممتلئة، حاول استخدام صور أصغر أو حذف بطاقات قديمة.');
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
+    catch (e) { alert('الذاكرة ممتلئة، حاول حذف بطاقات قديمة أو استخدام صور أصغر.'); }
+  }
+
+  function buildMessageText(m) {
+    let msg = `علاج: ${m.name}\n`;
+    if (m.category) msg += `الاستخدام: ${m.category}\n`;
+    if (m.desc) msg += `الشرح (عربي): ${m.desc}\n`;
+    msg += `جرعة الكبيرة: ${m.doseAdult || '-'}\n`;
+    msg += `جرعة الصغيرة: ${m.doseKid || '-'}\n`;
+    if (m.descEn) {
+      msg += `\n--- English ---\n${m.descEn}\nAdult dose: ${m.doseAdult || '-'}\nSmall dose: ${m.doseKid || '-'}`;
     }
+    return msg;
+  }
+
+  function sendWhatsApp(id) {
+    const m = loadMeds().find(x => x.id === id);
+    if (!m) return;
+    let phone = (document.getElementById('workerPhone').value || localStorage.getItem(PHONE_KEY) || '').replace(/\D/g, '');
+    if (!phone) {
+      alert('الرجاء إدخال رقم الجوال في الخانة العلوية أولاً.');
+      return;
+    }
+    if (phone.startsWith('05') && phone.length === 10) phone = '966' + phone.substring(1);
+    const text = encodeURIComponent(buildMessageText(m));
+    const url = `https://wa.me/${phone}?text=${text}`;
+    window.open(url, '_blank');
+  }
+
+  async function shareWithImage(id) {
+    const m = loadMeds().find(x => x.id === id);
+    if (!m) return;
+    const text = buildMessageText(m);
+    if (navigator.share) {
+      try {
+        if (m.image) {
+          const res = await fetch(m.image);
+          const blob = await res.blob();
+          const file = new File([blob], 'medicine.jpg', { type: 'image/jpeg' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], text });
+            return;
+          }
+        }
+        await navigator.share({ text });
+      } catch (e) {}
+    } else {
+      copyText(text, 'تم نسخ تفاصيل العلاج، الصقها في الواتساب.');
+    }
+  }
+
+  function copyText(txt, alertMsg) {
+    navigator.clipboard.writeText(txt).then(() => {
+      alert(alertMsg || 'تم النسخ!');
+    }).catch(() => {
+      alert('لم يتم النسخ تلقائياً، يمكنك التحديد والنسخ يدوياً.');
+    });
+  }
+
+  function copyEnglish(id) {
+    const m = loadMeds().find(x => x.id === id);
+    if (!m || !m.descEn) return;
+    copyText(m.descEn, 'تم نسخ الترجمة الإنجليزية بنجاح!');
   }
 
   function renderCards() {
@@ -273,7 +450,8 @@
       !query ||
       (m.name && m.name.toLowerCase().includes(query)) ||
       (m.category && m.category.toLowerCase().includes(query)) ||
-      (m.desc && m.desc.toLowerCase().includes(query))
+      (m.desc && m.desc.toLowerCase().includes(query)) ||
+      (m.descEn && m.descEn.toLowerCase().includes(query))
     );
 
     const container = document.getElementById('cardsList');
@@ -292,7 +470,17 @@
             <h3 class="card-title">${escapeHtml(m.name)}</h3>
             ${m.category ? `<span class="badge">${escapeHtml(m.category)}</span>` : ''}
           </div>
-          <p class="desc">${escapeHtml(m.desc || 'لا يوجد شرح مبسط')}</p>
+          <p class="desc">${escapeHtml(m.desc || 'لا يوجد شرح بالعربي')}</p>
+
+          ${m.descEn ? `
+          <div class="en-box">
+            <div class="en-header">
+              <span>ENGLISH INSTRUCTIONS</span>
+              <button class="btn-copy" onclick="copyEnglish('${m.id}')">نسخ / Copy</button>
+            </div>
+            ${escapeHtml(m.descEn)}
+          </div>` : ''}
+
           <div class="doses">
             <div class="dose-box dose-adult">
               <span class="dose-label">الكبيرة (ماعز وأغنام)</span>
@@ -303,6 +491,12 @@
               ${escapeHtml(m.doseKid || '-')}
             </div>
           </div>
+
+          <div class="send-row">
+            <button class="btn-wa" onclick="sendWhatsApp('${m.id}')">💬 إرسال لواتساب</button>
+            <button class="btn-share" onclick="shareWithImage('${m.id}')">📷 مشاركة مع الصورة</button>
+          </div>
+
           <div class="card-actions">
             <button class="btn btn-edit" onclick="editMed('${m.id}')">تعديل</button>
             <button class="btn btn-del" onclick="deleteMed('${m.id}')">حذف</button>
@@ -324,6 +518,7 @@
     document.getElementById('medName').value = '';
     document.getElementById('medCategory').value = '';
     document.getElementById('medDesc').value = '';
+    document.getElementById('medDescEn').value = '';
     document.getElementById('doseAdult').value = '';
     document.getElementById('doseKid').value = '';
     currentImage = '';
@@ -360,20 +555,17 @@
   function saveMed() {
     const id = document.getElementById('editId').value;
     const name = document.getElementById('medName').value.trim();
-    if (!name) {
-      alert('الرجاء كتابة اسم العلاج');
-      return;
-    }
+    if (!name) { alert('الرجاء كتابة اسم العلاج'); return; }
     const item = {
       id: id || String(Date.now()),
       name,
       category: document.getElementById('medCategory').value.trim(),
       desc: document.getElementById('medDesc').value.trim(),
+      descEn: document.getElementById('medDescEn').value.trim(),
       doseAdult: document.getElementById('doseAdult').value.trim(),
       doseKid: document.getElementById('doseKid').value.trim(),
       image: currentImage
     };
-
     const list = loadMeds();
     if (id) {
       const idx = list.findIndex(m => m.id === id);
@@ -394,6 +586,7 @@
     document.getElementById('medName').value = m.name || '';
     document.getElementById('medCategory').value = m.category || '';
     document.getElementById('medDesc').value = m.desc || '';
+    document.getElementById('medDescEn').value = m.descEn || '';
     document.getElementById('doseAdult').value = m.doseAdult || '';
     document.getElementById('doseKid').value = m.doseKid || '';
     currentImage = m.image || '';
@@ -403,8 +596,7 @@
 
   function deleteMed(id) {
     if (!confirm('هل تريد حذف هذه البطاقة؟')) return;
-    const list = loadMeds().filter(m => m.id !== id);
-    saveMeds(list);
+    saveMeds(loadMeds().filter(m => m.id !== id));
     renderCards();
   }
 
@@ -414,6 +606,7 @@
     document.getElementById('zoomModal').classList.add('open');
   }
 
+  initPhone();
   renderCards();
 </script>
 </body>
