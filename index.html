@@ -8,7 +8,9 @@
     :root {
       --primary: #0f766e;
       --primary-dark: #115e59;
-      --whatsapp: #16a34a;
+      --adult-btn: #059669;
+      --kid-btn: #ea580c;
+      --wa-btn: #16a34a;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
@@ -22,7 +24,7 @@
       --en-bg: #f8fafc;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 90px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 95px; }
     header {
       background: var(--primary);
       color: #fff;
@@ -56,7 +58,7 @@
       text-align: left;
     }
     .btn-save-num {
-      background: var(--whatsapp);
+      background: var(--wa-btn);
       color: #fff;
       border: none;
       border-radius: 10px;
@@ -86,7 +88,7 @@
     }
     .card-img-wrap {
       width: 100%;
-      height: 200px;
+      height: 210px;
       background: #e2e8f0;
       display: flex;
       align-items: center;
@@ -94,7 +96,6 @@
       color: #64748b;
       font-size: 14px;
       cursor: pointer;
-      position: relative;
       overflow: hidden;
     }
     .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
@@ -136,46 +137,55 @@
       background: #e2e8f0;
       border: none;
       border-radius: 6px;
-      padding: 3px 8px;
+      padding: 4px 8px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       color: #0f172a;
     }
-    .doses { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .doses { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     .dose-box { padding: 10px; border-radius: 10px; font-size: 13px; }
     .dose-adult { background: var(--adult-bg); color: var(--adult-text); border: 1px solid #a7f3d0; }
     .dose-kid { background: var(--kid-bg); color: var(--kid-text); border: 1px solid #fed7aa; }
     .dose-label { font-weight: 700; display: block; margin-bottom: 3px; font-size: 12px; }
 
-    .send-row {
+    .send-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 8px;
     }
-    .btn-wa {
-      background: var(--whatsapp);
+    .btn-send {
       color: #fff;
       border: none;
       border-radius: 10px;
-      padding: 10px;
+      padding: 11px 8px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
+      line-height: 1.3;
     }
-    .btn-share {
-      background: #0284c7;
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 10px;
-      font-size: 13px;
+    .btn-adult-send { background: var(--adult-btn); }
+    .btn-kid-send { background: var(--kid-btn); }
+
+    .wa-direct-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .btn-wa-text {
+      background: #f0fdf4;
+      color: #166534;
+      border: 1px solid #86efac;
+      border-radius: 8px;
+      padding: 7px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .card-actions { display: flex; gap: 8px; margin-top: 10px; border-top: 1px solid var(--border); padding-top: 10px; }
+    .card-actions { display: flex; gap: 8px; margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
     .btn {
       border: none;
       border-radius: 10px;
@@ -235,6 +245,18 @@
       border-radius: 10px;
       font-size: 14px;
     }
+    .btn-translate-help {
+      margin-top: 6px;
+      background: #dbeafe;
+      color: #1e40af;
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .img-preview {
       width: 100%;
@@ -272,12 +294,12 @@
 
 <header>
   <h1>مكتبة علاجات الحلال - أبو عمر</h1>
-  <p>بطاقات العلاجات، ترجمة إنجليزية، وإرسال مباشر لواتساب العامل</p>
+  <p>إرسال صورة العلاج + جرعة الكبير لحالها أو الصغير لحالها</p>
 </header>
 
 <div class="container">
   <div class="worker-bar">
-    <label>📱 رقم واتساب المستلم / العامل (مع رمز الدولة، مثال: 966501234567)</label>
+    <label>📱 رقم واتساب المستلم / العامل (يتغيّر بأي وقت)</label>
     <div class="worker-row">
       <input id="workerPhone" type="tel" placeholder="9665XXXXXXXX" />
       <button class="btn-save-num" onclick="saveWorkerPhone()">حفظ الرقم</button>
@@ -296,7 +318,7 @@
     <input type="hidden" id="editId" />
 
     <div class="field">
-      <label>صورة العلاج</label>
+      <label>صورة العلاج (ستُرسل للعامل)</label>
       <div class="img-preview" id="imgPreview">لا توجد صورة بعد</div>
       <div class="photo-btns">
         <label>
@@ -322,21 +344,22 @@
 
     <div class="field">
       <label>طريقة الاستخدام بالعربي</label>
-      <textarea id="medDesc" rows="3" placeholder="مثال: يُعطى للالتهابات وارتفاع الحرارة، تحت الجلد أو بالعضل لمدة 3 أيام"></textarea>
+      <textarea id="medDesc" rows="3" placeholder="مثال: يُعطى للالتهابات وارتفاع الحرارة بالعضل لمدة 3 أيام"></textarea>
+      <button type="button" class="btn-translate-help" onclick="openGoogleTranslate()">🌐 ترجم الكلام العربي في جوجل ترجمة (انسخه وضعه بالأسفل)</button>
     </div>
 
     <div class="field">
       <label>English Instructions (الترجمة الإنجليزية للعامل)</label>
-      <textarea id="medDescEn" rows="3" dir="ltr" placeholder="Example: For fever and infection. Inject 4ml for adult, 1.5ml for small. Once daily for 3 days."></textarea>
+      <textarea id="medDescEn" rows="3" dir="ltr" placeholder="Example: Inject in muscle once daily for 3 days."></textarea>
     </div>
 
     <div class="row2">
       <div class="field">
-        <label>جرعة الكبيرة (ماعز وأغنام)</label>
+        <label>جرعة الكبيرة فقط (ماعز وأغنام)</label>
         <input id="doseAdult" type="text" placeholder="مثال: 4 مل" />
       </div>
       <div class="field">
-        <label>جرعة الصغيرة (بهم وجفار)</label>
+        <label>جرعة الصغيرة فقط (بهم وجفار)</label>
         <input id="doseKid" type="text" placeholder="مثال: 1.5 مل" />
       </div>
     </div>
@@ -358,18 +381,22 @@
   let currentImage = '';
 
   function initPhone() {
-    const saved = localStorage.getItem(PHONE_KEY) || '';
-    document.getElementById('workerPhone').value = saved;
+    document.getElementById('workerPhone').value = localStorage.getItem(PHONE_KEY) || '';
   }
 
   function saveWorkerPhone() {
     let phone = (document.getElementById('workerPhone').value || '').replace(/\D/g, '');
-    if (phone.startsWith('05') && phone.length === 10) {
-      phone = '966' + phone.substring(1);
-    }
+    if (phone.startsWith('05') && phone.length === 10) phone = '966' + phone.substring(1);
     localStorage.setItem(PHONE_KEY, phone);
     document.getElementById('workerPhone').value = phone;
     alert('تم حفظ الرقم بنجاح: ' + (phone || 'فارغ'));
+  }
+
+  function openGoogleTranslate() {
+    const ar = document.getElementById('medDesc').value.trim();
+    if (!ar) { alert('اكتب طريقة الاستخدام بالعربي أولاً'); return; }
+    const url = 'https://translate.google.com/?sl=ar&tl=en&text=' + encodeURIComponent(ar) + '&op=translate';
+    window.open(url, '_blank');
   }
 
   function loadMeds() {
@@ -382,36 +409,31 @@
     catch (e) { alert('الذاكرة ممتلئة، حاول حذف بطاقات قديمة أو استخدام صور أصغر.'); }
   }
 
-  function buildMessageText(m) {
+  function buildMessageForTarget(m, target) {
+    const isAdult = target === 'adult';
+    const doseLabelAr = isAdult ? 'الكبيرة (ماعز وأغنام)' : 'الصغيرة (بهم وجفار)';
+    const doseLabelEn = isAdult ? 'ADULT (Big Goat/Sheep)' : 'SMALL (Lamb/Kid)';
+    const doseVal = isAdult ? (m.doseAdult || '-') : (m.doseKid || '-');
+
     let msg = `علاج: ${m.name}\n`;
     if (m.category) msg += `الاستخدام: ${m.category}\n`;
-    if (m.desc) msg += `الشرح (عربي): ${m.desc}\n`;
-    msg += `جرعة الكبيرة: ${m.doseAdult || '-'}\n`;
-    msg += `جرعة الصغيرة: ${m.doseKid || '-'}\n`;
-    if (m.descEn) {
-      msg += `\n--- English ---\n${m.descEn}\nAdult dose: ${m.doseAdult || '-'}\nSmall dose: ${m.doseKid || '-'}`;
-    }
+    msg += `الفئة المطلوبة: ${doseLabelAr}\n`;
+    msg += `الجرعة: ${doseVal}\n`;
+    if (m.desc) msg += `الطريقة: ${m.desc}\n`;
+
+    msg += `\n--- English ---\n`;
+    msg += `Medicine: ${m.name}\n`;
+    msg += `For: ${doseLabelEn}\n`;
+    msg += `Dose: ${doseVal}\n`;
+    if (m.descEn) msg += `How to use: ${m.descEn}`;
     return msg;
   }
 
-  function sendWhatsApp(id) {
+  async function shareDoseWithImage(id, target) {
     const m = loadMeds().find(x => x.id === id);
     if (!m) return;
-    let phone = (document.getElementById('workerPhone').value || localStorage.getItem(PHONE_KEY) || '').replace(/\D/g, '');
-    if (!phone) {
-      alert('الرجاء إدخال رقم الجوال في الخانة العلوية أولاً.');
-      return;
-    }
-    if (phone.startsWith('05') && phone.length === 10) phone = '966' + phone.substring(1);
-    const text = encodeURIComponent(buildMessageText(m));
-    const url = `https://wa.me/${phone}?text=${text}`;
-    window.open(url, '_blank');
-  }
+    const text = buildMessageForTarget(m, target);
 
-  async function shareWithImage(id) {
-    const m = loadMeds().find(x => x.id === id);
-    if (!m) return;
-    const text = buildMessageText(m);
     if (navigator.share) {
       try {
         if (m.image) {
@@ -424,24 +446,33 @@
           }
         }
         await navigator.share({ text });
+        return;
       } catch (e) {}
-    } else {
-      copyText(text, 'تم نسخ تفاصيل العلاج، الصقها في الواتساب.');
     }
+    copyText(text, 'تم نسخ رسالة الجرعة، يمكنك لصقها في الواتساب.');
+  }
+
+  function sendWhatsAppTextOnly(id, target) {
+    const m = loadMeds().find(x => x.id === id);
+    if (!m) return;
+    let phone = (document.getElementById('workerPhone').value || localStorage.getItem(PHONE_KEY) || '').replace(/\D/g, '');
+    if (!phone) {
+      alert('أدخل رقم الجوال في الخانة العلوية أولاً.');
+      return;
+    }
+    if (phone.startsWith('05') && phone.length === 10) phone = '966' + phone.substring(1);
+    const text = encodeURIComponent(buildMessageForTarget(m, target));
+    window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
   }
 
   function copyText(txt, alertMsg) {
-    navigator.clipboard.writeText(txt).then(() => {
-      alert(alertMsg || 'تم النسخ!');
-    }).catch(() => {
-      alert('لم يتم النسخ تلقائياً، يمكنك التحديد والنسخ يدوياً.');
-    });
+    navigator.clipboard.writeText(txt).then(() => alert(alertMsg || 'تم النسخ!')).catch(() => {});
   }
 
   function copyEnglish(id) {
     const m = loadMeds().find(x => x.id === id);
     if (!m || !m.descEn) return;
-    copyText(m.descEn, 'تم نسخ الترجمة الإنجليزية بنجاح!');
+    copyText(m.descEn, 'تم نسخ الترجمة الإنجليزية!');
   }
 
   function renderCards() {
@@ -463,7 +494,7 @@
     container.innerHTML = list.map(m => `
       <div class="card">
         <div class="card-img-wrap" onclick="zoomPhoto('${m.image || ''}')">
-          ${m.image ? `<img src="${m.image}" alt="${escapeHtml(m.name)}">` : 'اضغط لإضافة صورة من التعديل'}
+          ${m.image ? `<img src="${m.image}" alt="${escapeHtml(m.name)}">` : 'لا توجد صورة - اضغط تعديل لإضافة صورة'}
         </div>
         <div class="card-body">
           <div class="card-title-row">
@@ -492,9 +523,14 @@
             </div>
           </div>
 
-          <div class="send-row">
-            <button class="btn-wa" onclick="sendWhatsApp('${m.id}')">💬 إرسال لواتساب</button>
-            <button class="btn-share" onclick="shareWithImage('${m.id}')">📷 مشاركة مع الصورة</button>
+          <div class="send-grid">
+            <button class="btn-send btn-adult-send" onclick="shareDoseWithImage('${m.id}', 'adult')">📷 إرسال الكبير فقط<br>(صورة + شرح)</button>
+            <button class="btn-send btn-kid-send" onclick="shareDoseWithImage('${m.id}', 'kid')">📷 إرسال الصغير فقط<br>(صورة + شرح)</button>
+          </div>
+
+          <div class="wa-direct-row">
+            <button class="btn-wa-text" onclick="sendWhatsAppTextOnly('${m.id}', 'adult')">💬 نص فقط للرقم (الكبير)</button>
+            <button class="btn-wa-text" onclick="sendWhatsAppTextOnly('${m.id}', 'kid')">💬 نص فقط للرقم (الصغير)</button>
           </div>
 
           <div class="card-actions">
