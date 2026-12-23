@@ -38,7 +38,7 @@
     header p { margin: 3px 0 0; font-size: 12px; opacity: 0.9; }
     .container { max-width: 720px; margin: 0 auto; padding: 14px; }
 
-    .worker-bar {
+    .contacts-box {
       background: #fff;
       border: 1px solid #bbf7d0;
       border-radius: 14px;
@@ -46,24 +46,34 @@
       margin-bottom: 12px;
       box-shadow: 0 2px 5px rgba(15,23,42,0.04);
     }
-    .worker-bar label { display: block; font-size: 13px; font-weight: 700; color: #166534; margin-bottom: 6px; }
-    .worker-row { display: flex; gap: 8px; }
-    .worker-row input {
-      flex: 1;
-      padding: 10px 12px;
+    .contacts-box h3 { margin: 0 0 8px; font-size: 14px; color: #166534; }
+    .contact-add-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; margin-bottom: 8px; }
+    .contact-add-row input, .contact-select {
+      padding: 9px 10px;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
-      font-size: 14px;
-      direction: ltr;
-      text-align: left;
+      font-size: 13px;
     }
-    .btn-save-num {
+    .contact-add-row input[type="tel"] { direction: ltr; text-align: left; }
+    .btn-add-contact {
       background: var(--wa-btn);
       color: #fff;
       border: none;
       border-radius: 10px;
-      padding: 0 14px;
+      padding: 0 12px;
       font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .contact-select-row { display: flex; gap: 6px; align-items: center; }
+    .contact-select { flex: 1; background: #f8fafc; font-weight: 700; }
+    .btn-del-contact {
+      background: #fee2e2;
+      color: var(--danger);
+      border: none;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -294,15 +304,20 @@
 
 <header>
   <h1>مكتبة علاجات الحلال - أبو عمر</h1>
-  <p>إرسال صورة العلاج + جرعة الكبير لحالها أو الصغير لحالها</p>
+  <p>دفتر أرقام محفوظ + إرسال جرعة الكبير أو الصغير لحالها</p>
 </header>
 
 <div class="container">
-  <div class="worker-bar">
-    <label>📱 رقم واتساب المستلم / العامل (يتغيّر بأي وقت)</label>
-    <div class="worker-row">
-      <input id="workerPhone" type="tel" placeholder="9665XXXXXXXX" />
-      <button class="btn-save-num" onclick="saveWorkerPhone()">حفظ الرقم</button>
+  <div class="contacts-box">
+    <h3>📱 دفتر أرقام الواتساب المحفوظة</h3>
+    <div class="contact-add-row">
+      <input id="cName" type="text" placeholder="الاسم (مثال: العامل)" />
+      <input id="cPhone" type="tel" placeholder="05XXXXXXXX" />
+      <button class="btn-add-contact" onclick="addContact()">+ حفظ</button>
+    </div>
+    <div class="contact-select-row">
+      <select id="contactSelect" class="contact-select"></select>
+      <button class="btn-del-contact" onclick="deleteSelectedContact()">حذف الرقم</button>
     </div>
   </div>
 
@@ -318,7 +333,7 @@
     <input type="hidden" id="editId" />
 
     <div class="field">
-      <label>صورة العلاج (ستُرسل للعامل)</label>
+      <label>صورة العلاج</label>
       <div class="img-preview" id="imgPreview">لا توجد صورة بعد</div>
       <div class="photo-btns">
         <label>
@@ -377,26 +392,63 @@
 
 <script>
   const STORAGE_KEY = 'abu_omar_elajat_library_v1';
-  const PHONE_KEY = 'abu_omar_worker_phone';
+  const CONTACTS_KEY = 'abu_omar_contacts_list_v1';
   let currentImage = '';
 
-  function initPhone() {
-    document.getElementById('workerPhone').value = localStorage.getItem(PHONE_KEY) || '';
+  function loadContacts() {
+    try { return JSON.parse(localStorage.getItem(CONTACTS_KEY)) || []; }
+    catch (e) { return []; }
   }
 
-  function saveWorkerPhone() {
-    let phone = (document.getElementById('workerPhone').value || '').replace(/\D/g, '');
-    if (phone.startsWith('05') && phone.length === 10) phone = '966' + phone.substring(1);
-    localStorage.setItem(PHONE_KEY, phone);
-    document.getElementById('workerPhone').value = phone;
-    alert('تم حفظ الرقم بنجاح: ' + (phone || 'فارغ'));
+  function saveContacts(list) {
+    localStorage.setItem(CONTACTS_KEY, JSON.stringify(list));
+  }
+
+  function renderContacts() {
+    const sel = document.getElementById('contactSelect');
+    const list = loadContacts();
+    if (list.length === 0) {
+      sel.innerHTML = `<option value="">-- لا توجد أرقام محفوظة بعد --</option>`;
+      return;
+    }
+    sel.innerHTML = list.map(c =>
+      `<option value="${c.phone}">${escapeHtml(c.name)} (${c.phone})</option>`
+    ).join('');
+  }
+
+  function addContact() {
+    const name = document.getElementById('cName').value.trim();
+    let phone = (document.getElementById('cPhone').value || '').replace(/\D/g, '');
+    if (!name || !phone) {
+      alert('الرجاء كتابة الاسم ورقم الجوال معاً.');
+      return;
+    }
+    if (phone.startsWith('05') && phone.length === 10) {
+      phone = '966' + phone.substring(1);
+    }
+    const list = loadContacts();
+    list.push({ name, phone });
+    saveContacts(list);
+    document.getElementById('cName').value = '';
+    document.getElementById('cPhone').value = '';
+    renderContacts();
+    document.getElementById('contactSelect').value = phone;
+  }
+
+  function deleteSelectedContact() {
+    const sel = document.getElementById('contactSelect');
+    const val = sel.value;
+    if (!val) return;
+    if (!confirm('هل تريد حذف هذا الرقم من الدفتر؟')) return;
+    const list = loadContacts().filter(c => c.phone !== val);
+    saveContacts(list);
+    renderContacts();
   }
 
   function openGoogleTranslate() {
     const ar = document.getElementById('medDesc').value.trim();
     if (!ar) { alert('اكتب طريقة الاستخدام بالعربي أولاً'); return; }
-    const url = 'https://translate.google.com/?sl=ar&tl=en&text=' + encodeURIComponent(ar) + '&op=translate';
-    window.open(url, '_blank');
+    window.open('https://translate.google.com/?sl=ar&tl=en&text=' + encodeURIComponent(ar) + '&op=translate', '_blank');
   }
 
   function loadMeds() {
@@ -455,12 +507,11 @@
   function sendWhatsAppTextOnly(id, target) {
     const m = loadMeds().find(x => x.id === id);
     if (!m) return;
-    let phone = (document.getElementById('workerPhone').value || localStorage.getItem(PHONE_KEY) || '').replace(/\D/g, '');
+    const phone = document.getElementById('contactSelect').value;
     if (!phone) {
-      alert('أدخل رقم الجوال في الخانة العلوية أولاً.');
+      alert('الرجاء إضافة واختيار رقم من «دفتر أرقام الواتساب» في أعلى الشاشة أولاً.');
       return;
     }
-    if (phone.startsWith('05') && phone.length === 10) phone = '966' + phone.substring(1);
     const text = encodeURIComponent(buildMessageForTarget(m, target));
     window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
   }
@@ -524,13 +575,13 @@
           </div>
 
           <div class="send-grid">
-            <button class="btn-send btn-adult-send" onclick="shareDoseWithImage('${m.id}', 'adult')">📷 إرسال الكبير فقط<br>(صورة + شرح)</button>
-            <button class="btn-send btn-kid-send" onclick="shareDoseWithImage('${m.id}', 'kid')">📷 إرسال الصغير فقط<br>(صورة + شرح)</button>
+            <button class="btn-send btn-adult-send" onclick="shareDoseWithImage('${m.id}', 'adult')">📷 مشاركة الصورة + شرح<br>(الكبير فقط)</button>
+            <button class="btn-send btn-kid-send" onclick="shareDoseWithImage('${m.id}', 'kid')">📷 مشاركة الصورة + شرح<br>(الصغير فقط)</button>
           </div>
 
           <div class="wa-direct-row">
-            <button class="btn-wa-text" onclick="sendWhatsAppTextOnly('${m.id}', 'adult')">💬 نص فقط للرقم (الكبير)</button>
-            <button class="btn-wa-text" onclick="sendWhatsAppTextOnly('${m.id}', 'kid')">💬 نص فقط للرقم (الصغير)</button>
+            <button class="btn-wa-text" onclick="sendWhatsAppTextOnly('${m.id}', 'adult')">💬 نص فقط للرقم المختار (الكبير)</button>
+            <button class="btn-wa-text" onclick="sendWhatsAppTextOnly('${m.id}', 'kid')">💬 نص فقط للرقم المختار (الصغير)</button>
           </div>
 
           <div class="card-actions">
@@ -642,7 +693,7 @@
     document.getElementById('zoomModal').classList.add('open');
   }
 
-  initPhone();
+  renderContacts();
   renderCards();
 </script>
 </body>
